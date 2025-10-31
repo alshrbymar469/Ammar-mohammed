@@ -1,0 +1,93 @@
+
+/* style.css */
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    font-family: 'Arial', sans-serif;
+    padding-top: 30px; /* أبعد العنوان عن الأعلى */
+}
+
+h1 {
+    color: #007bff;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.profile-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    width: 80%;
+    margin: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+/* 🌟 تنسيقات جديدة لإخفاء وإظهار الصورة */
+.image-toggle-area {
+    text-align: center; /* لوسطنة النص */
+    cursor: pointer; /* لإظهار مؤشر اليد عند التحويم */
+    position: relative; /* مهم لتموضع الصورة المخفية */
+    width: 200px; /* عرض تقريبي ليكون مناسباً للنص والصورة */
+}
+
+.show-image-text {
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px dashed #007bff;
+    border-radius: 5px;
+    background-color: #e0f0ff;
+}
+
+.hidden-image-wrapper {
+    /* إخفاء الصورة مبدئياً */
+    opacity: 0; /* لجعلها غير مرئية */
+    height: 0;  /* لإزالة المساحة التي تشغلها */
+    overflow: hidden; /* لإخفاء أي جزء يتجاوز الارتفاع صفر */
+    transition: opacity 0.5s ease-in-out, height 0.5s ease-in-out; /* حركة سلسة */
+    position: absolute; /* لإخراجها من تدفق المستند لعدم التأثير على المحتوى الآخر */
+    top: 100%; /* تظهر أسفل النص */
+    left: 0;
+    width: 100%;
+    z-index: 10; /* لضمان ظهورها فوق العناصر الأخرى */
+    background-color: white; /* خلفية بيضاء للصورة عند الظهور */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding-top: 10px;
+}
+
+.image-toggle-area:hover .hidden-image-wrapper {
+    /* عند التحويم فوق منطقة النص، أظهر الصورة */
+    opacity: 1; /* اجعلها مرئية */
+    height: auto; /* أعد الارتفاع التلقائي */
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #333;
+    display: block; /* لجعلها تأخذ سطر خاص بها */
+    margin: 10px auto; /* لوسطنة الصورة داخل الحاوية المخفية */
+}
+
+table {
+    border-collapse: collapse;
+    width: 70%;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: right;
+}
+th {
+    background-color: #f2f2f2;
+}
